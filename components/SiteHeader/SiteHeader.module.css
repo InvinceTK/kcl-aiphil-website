@@ -57,13 +57,14 @@
 .desktopNav {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-3);
+  min-width: 0;
 }
 
 .navList {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-3);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -127,7 +128,9 @@
 
 /* ── Mobile hamburger ─────────────────────────────────────── */
 .menuBtn {
-  display: none;
+  display: flex;
+  position: relative;
+  z-index: 101;
   background: none;
   border: none;
   cursor: pointer;
@@ -169,6 +172,10 @@
 }
 
 /* ── Mobile overlay ───────────────────────────────────────── */
+.scrim {
+  display: none;
+}
+
 .mobileOverlay {
   position: fixed;
   inset: 0;
@@ -177,6 +184,8 @@
   color: var(--paper);
   display: flex;
   flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .mobileInner {
@@ -201,6 +210,36 @@
   gap: var(--space-2);
   border-top: var(--rule);
   padding-top: var(--space-4);
+}
+
+.mobileProgrammes {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: var(--space-3) 0 0;
+  border-top: var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.mobileProgrammeLink {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: 600;
+  font-variation-settings: 'wdth' 100;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  color: var(--paper-dim);
+}
+
+.mobileProgrammeLink:hover {
+  color: var(--paper);
+}
+
+.mobileProgrammeLink:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
 }
 
 .mobileLink {
@@ -259,22 +298,38 @@
 }
 
 /* ── Responsive ───────────────────────────────────────────── */
-@media (max-width: 768px) {
+@media (max-width: 1120px) {
   .desktopNav {
     display: none;
   }
-
-  .menuBtn {
-    display: flex;
-  }
 }
 
-@media (min-width: 769px) {
-  .menuBtn {
-    display: none;
+@media (min-width: 1121px) {
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 98;
+    background: rgba(14, 14, 14, 0.45);
+    border: 0;
+    padding: 0;
+    cursor: pointer;
   }
 
   .mobileOverlay {
-    display: none;
+    top: 5rem;
+    left: auto;
+    width: min(24rem, 100%);
+    border-left: 1px solid rgba(241, 239, 234, 0.18);
+    overflow: auto;
+  }
+
+  .mobileInner {
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+  }
+
+  .mobileLink {
+    font-size: clamp(1.75rem, 2vw, 2.125rem);
   }
 }

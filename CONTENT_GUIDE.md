@@ -2,12 +2,34 @@
 
 How to update the AIΦ website without touching any code.
 
-Every piece of content lives in the `content/` folder or in `site.config.ts`.
-After editing, run `npm run build` to check for errors, then push to `main` to redeploy.
+Most copy lives in the `content/` folder or in `site.config.ts`.
+The public schedule is the exception: it is read from a Google Calendar.
+After editing files, run `npm run build` to check for errors, then push to `main` to redeploy.
 
 ---
 
-## Adding an event
+## The schedule
+
+`/events`, and the three next dates on the home page, are filled from a Google Calendar. Add, edit or cancel an event in that calendar. The site picks the change up within about 15 minutes. You do not add a markdown file for those dates.
+
+### Connect a calendar
+
+1. Open [Google Calendar](https://calendar.google.com) on the account that owns the calendar.
+2. Hover the calendar in the left sidebar, open the three dots, and choose **Settings and sharing**.
+3. Under **Integrate calendar**, copy **Secret address in iCal format**. A public calendar can use the public address instead.
+4. Put that address in `GOOGLE_CALENDAR_ICS_URL`:
+   - on your computer, in `.env.local`
+   - on the host (for example Vercel), as an environment variable, then redeploy
+
+The address looks like `https://calendar.google.com/calendar/ical/…/basic.ics`. Copy it exactly. The secret address lets anyone who has it read that calendar, so keep it in the environment variable and do not commit it. The site reads it on the server only.
+
+The stand-in in `.env.local` is the public United Kingdom holidays calendar, so the page has live dates before the society calendar is connected. Replace it with the real address.
+
+Times are shown in UK time. Repeating events are listed as individual dates. Cancelled events are left out. The page shows the previous four months and the next eight.
+
+### Notes on a programme page
+
+Write-ups on the Debates, Workshops, Panels and Socials pages still come from markdown. Those are records of an evening, not the live schedule.
 
 1. Create a new file in `content/events/` named `your-event-slug.md`.
    Use lowercase letters and hyphens only — this becomes the event's identifier.
@@ -35,7 +57,7 @@ A short description of the event goes here. Keep it to 2–3 sentences.
 - `speakers` is a list; leave it empty (`speakers: []`) if there are none
 - `signupUrl` must be a full URL starting with `https://`
 
-3. Push to `main`. The event appears on `/events` immediately after the next build.
+3. Push to `main`. The note appears on that programme's page after the next build. It does not change `/events`.
 
 ---
 

@@ -1,25 +1,65 @@
-# TODO: Replace all placeholder values with real committee data
-- name: "TODO: President Name"
-  role: "President"
-  degree: "TODO: Degree, Year"
-  photo: "/images/committee/president.jpg"
+# Draft committee list, taken from the society's LinkedIn people page.
+# Society roles are filled in only where a headline states one.
+# Leave role blank until the committee confirms a title.
+# Leave photo blank until a square portrait is added under public/images/committee/.
+# Order is the order of the list as supplied. Put President first once roles are confirmed.
 
-- name: "TODO: Vice-President Name"
-  role: "Vice-President"
-  degree: "TODO: Degree, Year"
-  photo: "/images/committee/vice-president.jpg"
+- name: "Juan Bautista Duve"
+  role: ""
+  degree: "Political Economy, King's College London"
+  photo: ""
 
-- name: "TODO: Head of Operations Name"
-  role: "TODO: Head of Operations"
-  degree: "TODO: Degree, Year"
-  photo: "/images/committee/head-operations.jpg"
+- name: "Elliot Kaute"
+  role: ""
+  degree: "Artificial Intelligence and Philosophy, King's College London"
+  photo: ""
 
-- name: "TODO: Head of Marketing Name"
-  role: "TODO: Head of Marketing"
-  degree: "TODO: Degree, Year"
-  photo: "/images/committee/head-marketing.jpg"
+- name: "Joshua Miller"
+  role: ""
+  degree: "BSc Artificial Intelligence and Philosophy, King's College London"
+  photo: ""
 
-- name: "TODO: Head of Events Name"
-  role: "Head of Events"
-  degree: "TODO: Degree, Year"
-  photo: "/images/committee/head-events.jpg"
+- name: "Talha Javed"
+  role: "Head of Operations"
+  degree: "BSc Artificial Intelligence, King's College London"
+  photo: ""
+
+- name: "Navnoor Sandhu"
+  role: "Event Officer"
+  degree: "King's Policy Research Centre"
+  photo: ""
+
+- name: "Atharva Gite"
+  role: ""
+  degree: "Advanced Computing, King's College London"
+  photo: ""
+
+- name: "Sarp Coşkun"
+  role: ""
+  degree: "BSc Artificial Intelligence and Philosophy, King's College London"
+  photo: ""
+
+- name: "Ellie Kokerov"
+  role: "Social Media Manager"
+  degree: "King's College London"
+  photo: ""
+
+- name: "Miriam Chee"
+  role: ""
+  degree: "Politics, King's College London"
+  photo: ""
+
+- name: "Naina Bhasin"
+  role: ""
+  degree: "Computer Science, King's College London"
+  photo: ""
+
+- name: "Anika Patel"
+  role: ""
+  degree: "BSc Artificial Intelligence and Philosophy, King's College London"
+  photo: ""
+
+- name: "Jimmy Ji"
+  role: ""
+  degree: "Philosophy, King's College London"
+  photo: ""

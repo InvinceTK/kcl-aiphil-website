@@ -1,0 +1,128 @@
+.hero {
+  background-color: var(--ink);
+  color: var(--paper);
+  padding: var(--space-16) 0 var(--space-12);
+}
+
+.heroInner {
+  max-width: calc(var(--max-width) + var(--outer-margin) * 2);
+  margin: 0 auto;
+  padding: 0 var(--outer-margin);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.headline {
+  font-family: var(--font-serif);
+  font-size: var(--text-h1);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  max-width: 10ch;
+  color: var(--paper);
+}
+
+.dateHeadline {
+  font-size: var(--text-h2);
+  max-width: 16ch;
+  line-height: 1.05;
+}
+
+.intro {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--paper-dim);
+  max-width: 46ch;
+  margin: 0;
+}
+
+.heroLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.archiveLink {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: 600;
+  font-variation-settings: 'wdth' 100;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--paper);
+  border-bottom: 1px solid currentColor;
+  width: fit-content;
+  padding-bottom: 0.15rem;
+}
+
+.archiveLink:hover {
+  color: var(--paper-dim);
+}
+
+.archiveLink:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
+
+.archive {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.archiveInner {
+  max-width: calc(var(--max-width) + var(--outer-margin) * 2);
+  margin: 0 auto;
+  padding: var(--space-8) var(--outer-margin) var(--space-16);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6) 0;
+  border-top: 1px solid rgba(14, 14, 14, 0.15);
+  text-decoration: none;
+  color: inherit;
+}
+
+.row:last-child {
+  border-bottom: 1px solid rgba(14, 14, 14, 0.15);
+}
+
+.row:hover .rowPrompt,
+.row:focus-visible .rowPrompt {
+  color: var(--oxblood);
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--oxblood);
+  outline-offset: 3px;
+}
+
+.rowDate,
+.rowMeta {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: 600;
+  font-variation-settings: 'wdth' 100;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--grey-500);
+}
+
+.rowPrompt {
+  font-family: var(--font-serif);
+  font-size: var(--text-h3);
+  font-weight: 700;
+  line-height: 1.2;
+  max-width: 28ch;
+}

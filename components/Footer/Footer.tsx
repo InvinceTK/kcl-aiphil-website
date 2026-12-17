@@ -1,18 +1,29 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { siteConfig } from '@/site.config'
+import { getProgrammes } from '@/lib/content'
 import styles from './Footer.module.css'
 
-const navLinks = [
-  { href: '/',           label: 'Home',       external: false },
-  { href: '/about',      label: 'About',      external: false },
+const pageLinks = [
   { href: '/events',     label: 'Events',     external: false },
+  { href: '/people',     label: 'People',     external: false },
+  { href: '/question',   label: 'Question',   external: false },
   { href: '/fellowship', label: 'Fellowship', external: false },
   { href: '/journal',    label: 'Journal',    external: false },
-  { href: 'https://www.kclsu.org/groups/activities/join/group/29593/', label: 'Join', external: true },
 ]
 
 export default function Footer() {
+  const navLinks = [
+    { href: '/', label: 'Home', external: false },
+    ...getProgrammes().map(programme => ({
+      href: `/${programme.slug}`,
+      label: programme.title,
+      external: false,
+    })),
+    ...pageLinks,
+    { href: siteConfig.membershipUrl, label: 'Join', external: true },
+  ]
+
   return (
     <footer className={styles.footer} role="contentinfo">
       <div className={styles.rule} aria-hidden="true" />

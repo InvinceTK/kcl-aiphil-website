@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import MobileMenu from './MobileMenu'
 import { siteConfig } from '@/site.config'
+import { getProgrammes } from '@/lib/content'
 import styles from './SiteHeader.module.css'
 
 const navLinks = [
@@ -14,6 +15,11 @@ type SiteHeaderProps = {
 }
 
 export default function SiteHeader({ theme = 'ink' }: SiteHeaderProps) {
+  const programmeLinks = getProgrammes().map(programme => ({
+    href: `/${programme.slug}`,
+    label: programme.title,
+  }))
+
   return (
     <header className={`${styles.header} ${styles[theme]}`} role="banner">
       <div className={styles.inner}>
@@ -44,7 +50,7 @@ export default function SiteHeader({ theme = 'ink' }: SiteHeaderProps) {
         </nav>
 
         {/* Mobile menu (client component) */}
-        <MobileMenu />
+        <MobileMenu programmeLinks={programmeLinks} />
       </div>
       <div className={styles.rule} aria-hidden="true" />
     </header>

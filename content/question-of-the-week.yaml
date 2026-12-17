@@ -1,0 +1,45 @@
+id: 30-november-2026
+label: 30 November 2026
+headline: Question of the Week
+intro: One question each week. One answer, of no more than 500 characters.
+prompt:
+  body: If a system can give reasons, should those reasons count as part of the argument, or only as evidence about the system?
+  author: Committee
+answers:
+  - id: field
+    author: field
+    body: A reason belongs in the argument when someone can stand behind it and be asked why. A system that cannot answer for its output has not taken a side. It has only produced a text we can inspect.
+    votes: 4
+  - id: margin
+    author: margin
+    body: Call the output evidence. The word reason still belongs to a person who can be wrong and know it. Using it for a model makes the model sound like a participant it is not.
+    votes: 2
+archive:
+  - slug: 23-november-2026
+    label: 23 November 2026
+    prompt:
+      body: Can a university use a model to mark essays if a person still signs the grade?
+      author: Committee
+    answers:
+      - id: nov23-a
+        author: field
+        body: The signature is the mark. A model can draft a comment, but the grade belongs to the person who will defend it.
+        votes: 6
+      - id: nov23-b
+        author: margin
+        body: Marking is a comparison against a rubric. A model can do that comparison when the rubric is public and a person can overturn the result.
+        votes: 3
+  - slug: 16-november-2026
+    label: 16 November 2026
+    prompt:
+      body: If a tool writes the first draft, who is responsible for what the draft leaves out?
+      author: Committee
+    answers:
+      - id: nov16-a
+        author: field
+        body: The person who sends it. Leaving something out is still a choice once you had the chance to read the draft.
+        votes: 5
+      - id: nov16-b
+        author: record
+        body: Responsibility needs a chance to notice. A draft that hides its omissions makes someone answer for a gap they were not shown.
+        votes: 4

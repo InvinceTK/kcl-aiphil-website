@@ -1,7 +1,10 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import Link from 'next/link'
 import { siteConfig } from '@/site.config'
-import { getCommittee } from '@/lib/content'
+import { getCommittee, getProgrammes } from '@/lib/content'
+import { getCalendarFeed } from '@/lib/calendar'
+import Schedule from '@/components/Schedule/Schedule'
 import Gear from '@/components/Gear/Gear'
 import Ticker from '@/components/Ticker/Ticker'
 import Button from '@/components/Button/Button'
@@ -15,38 +18,12 @@ export const metadata: Metadata = {
   description: siteConfig.description,
 }
 
-const activities = [
-  {
-    label: 'Debates',
-    description: 'Engaging thought and discussion on any dilemma in AI.',
-    image: '/images/home/debate.jpeg',
-  },
-  {
-    label: 'Workshops',
-    description: 'Hands-on learning with AI tools.',
-    image: '/images/home/workshop.jpeg',
-  },
-  {
-    label: 'Panels',
-    description: 'Expertise of researchers and practitioners.',
-    image: '/images/home/panel.png',
-  },
-  {
-    label: 'Socials',
-    description: 'Community beyond academic discussion.',
-    image: '/images/home/social.jpg',
-  },
-  {
-    label: 'Fellowship',
-    description: 'Guiding members towards real experience in AI safety.',
-    image: '/images/home/fellowship.jpg',
-  },
-  {
-    label: '[UP] Journal',
-    description: 'Open to all who want to write about AI and Philosophy.',
-    image: '/images/journal/cover-current.jpeg',
-  },
-]
+const activityImages: Record<string, string> = {
+  debates: '/images/home/debate.jpeg',
+  workshops: '/images/home/workshop.jpeg',
+  panels: '/images/home/panel.png',
+  socials: '/images/home/social.jpg',
+}
 
 const fields = [
   ['Law',          'Moral questions raised by AI systems capable of independent decision-making.'],
@@ -56,8 +33,29 @@ const fields = [
   ['History',      'How this period compares to previous technological transformations.'],
 ] as const
 
-export default function Home() {
+export default async function Home() {
   const committee = getCommittee()
+  const upcoming = (await getCalendarFeed()).events.filter(event => event.upcoming).slice(0, 3)
+  const activities = [
+    ...getProgrammes().map(programme => ({
+      label: programme.title,
+      description: programme.summary,
+      image: activityImages[programme.slug],
+      href: `/${programme.slug}`,
+    })),
+    {
+      label: 'Fellowship',
+      description: 'Guiding members towards real experience in AI safety.',
+      image: '/images/home/fellowship.jpg',
+      href: '/fellowship',
+    },
+    {
+      label: '[UP] Journal',
+      description: 'Open to all who want to write about AI and Philosophy.',
+      image: '/images/journal/cover-current.jpeg',
+      href: '/journal',
+    },
+  ]
 
   return (
     <>
@@ -93,6 +91,13 @@ export default function Home() {
           </h1>
           <div className={styles.heroCtas}>
             <Button variant="solid" href={siteConfig.membershipUrl} external>Join now</Button>
+            <Link href="/events" className={styles.heroLink}>
+              <svg className={styles.heroIcon} viewBox="0 0 16 16" aria-hidden="true">
+                <rect x="1.5" y="2.5" width="13" height="12" fill="none" stroke="currentColor" strokeWidth="1.25" />
+                <path d="M1.5 6.5h13M5 1.5v2.5M11 1.5v2.5" fill="none" stroke="currentColor" strokeWidth="1.25" />
+              </svg>
+              Schedule
+            </Link>
           </div>
         </div>
 
@@ -110,7 +115,7 @@ export default function Home() {
       {/* ── 2. Ticker band ───────────────────────────────────── */}
       <div className={styles.tickerBand} aria-hidden="true">
         <Ticker
-          words={['Debate', 'Workshops', 'Panels', 'Fellowship', 'Unprompted']}
+          words={['Debate', 'Workshops', 'Panels', 'Events', 'Fellowship', 'Unprompted']}
           speed={35}
         />
       </div>
@@ -177,18 +182,20 @@ export default function Home() {
         </div>
         <Carousel label="Our activities">
           {activities.map((a) => (
-            <article key={a.label} className={styles.activityCard}>
-              <Image
-                src={a.image}
-                alt=""
-                fill
-                className={styles.activityImg}
-                sizes="(max-width: 768px) 90vw, 33vw"
-              />
+            <Link key={a.label} href={a.href} className={styles.activityCard} role="listitem">
+              {a.image ? (
+                <Image
+                  src={a.image}
+                  alt=""
+                  fill
+                  className={styles.activityImg}
+                  sizes="(max-width: 768px) 90vw, 33vw"
+                />
+              ) : null}
               <div className={styles.activityOverlay} aria-hidden="true" />
               <p className={styles.activityName}>{a.label}</p>
               <p className={styles.activityDesc}>{a.description}</p>
-            </article>
+            </Link>
           ))}
         </Carousel>
       </section>
@@ -233,6 +240,21 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {upcoming.length > 0 && (
+        <section className={styles.scheduleSection} aria-labelledby="schedule-heading">
+          <div className={styles.container}>
+            <div className={styles.scheduleHeader}>
+              <div>
+                <SectionLabel>Society calendar</SectionLabel>
+                <h2 id="schedule-heading" className={styles.scheduleHeadline}>Coming up</h2>
+              </div>
+              <Link href="/events" className={styles.scheduleAll}>Full schedule</Link>
+            </div>
+            <Schedule events={upcoming} showDescription={false} />
+          </div>
+        </section>
+      )}
 
       {/* ── 7. Join CTA ──────────────────────────────────────── */}
       <section className={styles.joinSection} aria-labelledby="join-heading">

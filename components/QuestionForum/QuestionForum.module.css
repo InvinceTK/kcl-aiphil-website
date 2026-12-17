@@ -1,0 +1,355 @@
+.forum {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.prompt,
+.answers,
+.conditions,
+.composer {
+  max-width: calc(var(--max-width) + var(--outer-margin) * 2);
+  margin: 0 auto;
+  padding: var(--space-12) var(--outer-margin);
+}
+
+.answers,
+.conditions,
+.composer {
+  border-top: 1px solid rgba(14, 14, 14, 0.15);
+  padding-top: var(--space-8);
+}
+
+.kicker,
+.sectionTitle,
+.byline,
+.author,
+.countLabel {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: 600;
+  font-variation-settings: 'wdth' 100;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.kicker,
+.byline,
+.author,
+.countLabel {
+  color: var(--grey-500);
+}
+
+.kicker {
+  margin-bottom: var(--space-3);
+}
+
+.promptBody {
+  font-family: var(--font-serif);
+  font-size: var(--text-h3);
+  font-weight: 700;
+  line-height: 1.25;
+  max-width: 28ch;
+  margin-bottom: var(--space-4);
+}
+
+.byline,
+.author,
+.countLabel,
+.notice {
+  margin: 0;
+}
+
+.sectionTitle {
+  color: var(--ink);
+  margin-bottom: var(--space-6);
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.answer {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-top: 1px solid rgba(14, 14, 14, 0.15);
+}
+
+.answer:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.vote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  width: 4.5rem;
+  min-height: 4.5rem;
+  padding: var(--space-1);
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid rgba(14, 14, 14, 0.25);
+  cursor: pointer;
+}
+
+.vote:hover,
+.voteOn {
+  background-color: var(--oxblood);
+  border-color: var(--oxblood);
+  color: var(--paper);
+}
+
+.voteStatic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.5rem;
+  min-height: 4.5rem;
+  border: 1px solid rgba(14, 14, 14, 0.25);
+}
+
+.vote:focus-visible,
+.field:focus-visible,
+.submit:focus-visible {
+  outline: 2px solid var(--oxblood);
+  outline-offset: 3px;
+}
+
+.chevron {
+  width: 1rem;
+  height: 1rem;
+}
+
+.count {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.text {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  max-width: 62ch;
+  margin-bottom: var(--space-2);
+}
+
+.author {
+  margin-top: var(--space-2);
+}
+
+.composer {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--space-16);
+}
+
+.conditions {
+  background-color: var(--paper);
+  color: var(--ink);
+  padding-bottom: var(--space-16);
+}
+
+.lede {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  max-width: 46ch;
+  margin: 0 0 var(--space-6);
+}
+
+.terms {
+  margin: 0;
+  max-width: 52rem;
+  border-top: 1px solid var(--ink);
+}
+
+.term {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: var(--space-4);
+  align-items: baseline;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid rgba(14, 14, 14, 0.15);
+}
+
+.termLabel {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: 600;
+  font-variation-settings: 'wdth' 100;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.termBody {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  max-width: 52ch;
+}
+
+.field:disabled {
+  opacity: 0.55;
+}
+
+.nameField {
+  width: 100%;
+  max-width: 20rem;
+  min-height: 44px;
+  margin-bottom: var(--space-3);
+  padding: 0.625rem var(--space-2);
+  background-color: var(--paper);
+  color: var(--ink);
+  border: 1px solid rgba(14, 14, 14, 0.35);
+  border-radius: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+}
+
+.nameField::placeholder {
+  color: var(--grey-500);
+}
+
+.nameField:focus-visible {
+  outline: 2px solid var(--oxblood);
+  outline-offset: 3px;
+}
+
+.hint {
+  margin: calc(var(--space-2) * -1) 0 var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  letter-spacing: 0.04em;
+  color: var(--oxblood);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.field {
+  width: 100%;
+  max-width: 62ch;
+  min-height: 8rem;
+  padding: var(--space-2);
+  background-color: var(--paper);
+  color: var(--ink);
+  border: 1px solid rgba(14, 14, 14, 0.35);
+  border-radius: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.field::placeholder {
+  color: var(--grey-500);
+}
+
+.composerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  max-width: 62ch;
+  margin-top: var(--space-2);
+}
+
+.submit {
+  min-height: 44px;
+  padding: 0.625rem 1.25rem;
+  background-color: var(--oxblood);
+  color: var(--paper);
+  border: 1px solid var(--oxblood);
+  border-radius: 0;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: 600;
+  font-variation-settings: 'wdth' 100;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.submit:hover:not(:disabled) {
+  background-color: var(--oxblood-deep);
+  border-color: var(--oxblood-deep);
+}
+
+.submit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.closedNote {
+  max-width: calc(var(--max-width) + var(--outer-margin) * 2);
+  margin: 0 auto;
+  padding: 0 var(--outer-margin) var(--space-16);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.notice {
+  margin-top: var(--space-3);
+  max-width: 62ch;
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+@media (max-width: 600px) {
+  .prompt,
+  .answers,
+  .conditions,
+  .composer {
+    padding-left: var(--outer-margin);
+    padding-right: var(--outer-margin);
+  }
+
+  .term {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+
+  .answer {
+    grid-template-columns: 3.5rem 1fr;
+    gap: var(--space-2);
+  }
+
+  .vote,
+  .voteStatic {
+    width: 3.5rem;
+  }
+
+  .composerRow {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

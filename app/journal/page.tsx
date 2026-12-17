@@ -2,9 +2,12 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { siteConfig } from '@/site.config'
 import { getJournalTeam, getIssues } from '@/lib/content'
+import { readerSrc } from '@/lib/journal-pdf'
 import Carousel from '@/components/Carousel/Carousel'
 import Button from '@/components/Button/Button'
 import SectionLabel from '@/components/SectionLabel/SectionLabel'
+import { JournalReaderProvider } from '@/components/JournalReader/JournalReaderProvider'
+import { OpenIssueButton, ReadIssueButton } from '@/components/JournalReader/OpenIssue'
 import styles from './journal.module.css'
 
 export const metadata: Metadata = {
@@ -44,9 +47,16 @@ export default function JournalPage() {
   const journalTeam = getJournalTeam()
   const issues = getIssues()
   const currentIssue = issues[0]
+  const readable = currentIssue?.pdf
+    ? {
+        number: currentIssue.number,
+        title: currentIssue.title,
+        src: readerSrc(currentIssue),
+      }
+    : null
 
   return (
-    <>
+    <JournalReaderProvider>
       {/* ── 1. Current issue ──────────────────────────────────── */}
       <section className={styles.currentSection} aria-labelledby="current-issue-heading">
 
@@ -92,13 +102,11 @@ export default function JournalPage() {
 
           {/* Cover — centerpiece */}
           <div className={styles.coverWrap}>
-            {currentIssue?.pdf ? (
-              <a
-                href={currentIssue.pdf}
-                target="_blank"
-                rel="noopener noreferrer"
+            {readable ? (
+              <OpenIssueButton
+                issue={readable}
                 className={styles.coverLink}
-                aria-label="Read Unprompted Issue 1, opens PDF"
+                ariaLabel={`Read Unprompted Issue ${readable.number}`}
               >
                 <Image
                   src="/images/journal/cover-current.jpeg"
@@ -109,9 +117,9 @@ export default function JournalPage() {
                   priority
                 />
                 <div className={styles.coverReadOverlay} aria-hidden="true">
-                  <span className={styles.coverReadLabel}>Read Issue 1</span>
+                  <span className={styles.coverReadLabel}>Read Issue {readable.number}</span>
                 </div>
-              </a>
+              </OpenIssueButton>
             ) : (
               <div className={styles.coverPreview}>
                 <Image
@@ -124,16 +132,15 @@ export default function JournalPage() {
                 />
               </div>
             )}
-            {currentIssue?.pdf && (
-              <p className={styles.coverHint} aria-hidden="true">Click to read ↗</p>
+            {readable && (
+              <p className={styles.coverHint} aria-hidden="true">Click to read</p>
             )}
           </div>
 
-          {/* Button fallback */}
-          {currentIssue?.pdf && (
-            <Button variant="outline" href={currentIssue.pdf} external>
-              Read Issue 1
-            </Button>
+          {readable && (
+            <ReadIssueButton issue={readable}>
+              Read Issue {readable.number}
+            </ReadIssueButton>
           )}
         </div>
       </section>
@@ -240,13 +247,15 @@ export default function JournalPage() {
         <Carousel label="All issues">
           {issues.map((issue) => (
             <div key={issue.number} className={styles.issueCard}>
-              {issue.released && issue.cover ? (
-                <a
-                  href={issue.pdf}
-                  target="_blank"
-                  rel="noopener noreferrer"
+              {issue.released && issue.cover && issue.pdf ? (
+                <OpenIssueButton
+                  issue={{
+                    number: issue.number,
+                    title: issue.title,
+                    src: readerSrc(issue),
+                  }}
                   className={styles.issueLink}
-                  aria-label={`Issue ${issue.number}: ${issue.title}, open PDF`}
+                  ariaLabel={`Read Issue ${issue.number}: ${issue.title}`}
                 >
                   <Image
                     src={issue.cover}
@@ -255,7 +264,7 @@ export default function JournalPage() {
                     className={styles.issueCover}
                     sizes="320px"
                   />
-                </a>
+                </OpenIssueButton>
               ) : issue.cover ? (
                 <div
                   className={styles.coverPreviewCard}
@@ -304,6 +313,6 @@ export default function JournalPage() {
           </Button>
         </div>
       </section>
-    </>
+    </JournalReaderProvider>
   )
 }
